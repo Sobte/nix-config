@@ -11,9 +11,11 @@ inputs.colmena.lib.makeHive (
   {
     meta = {
       description = "personal machines";
-      # This can be overriden by node nixpkgs
       nixpkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
-      nodeNixpkgs = builtins.mapAttrs (_: value: value.pkgs) conf;
+      # purr already injects nixpkgs config and overlays. nodeNixpkgs would
+      # apply them twice and break lkl/nftables builds. Re-enable with a bare
+      # nixpkgs only if a host needs its own pin.
+      # nodeNixpkgs = builtins.mapAttrs (_: value: value.pkgs) conf;
       nodeSpecialArgs = builtins.mapAttrs (_: value: value._module.specialArgs) conf;
     };
   }
