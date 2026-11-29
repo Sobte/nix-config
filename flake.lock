@@ -144,11 +144,11 @@
         "vscode-server": "vscode-server"
       },
       "locked": {
-        "lastModified": 1795973489,
-        "narHash": "sha256-D1tbOBft5m+s/idPdhldz/dLpKgU5z7dUKuWNxXMtQI=",
+        "lastModified": 1795982923,
+        "narHash": "sha256-ZvfEAhXvKD3FPi3ULesWlO1kbCLn/5obvssXxwNz0Qk=",
         "owner": "nixcafe",
         "repo": "cattery-modules",
-        "rev": "a81dd5253838f56c5453d47aa464c8cc0a25d2e9",
+        "rev": "5124f84c4b190acbfa6c55b9bb07214add2a9e1c",
         "type": "github"
       },
       "original": {
@@ -654,11 +654,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795893482,
-        "narHash": "sha256-MeYonJLuZnjY9HpEvpAWVIBw0b+cXC7m4SZs8rVq6Tk=",
+        "lastModified": 1795981370,
+        "narHash": "sha256-whTiDMbJksKj3Fd+zR6QhqCzWhH+KcdheYvfZ1Lr0b0=",
         "owner": "Sobte",
         "repo": "hosts-secrets",
-        "rev": "36afebd8d8795931c8b0a619b9914c7a7c0331b9",
+        "rev": "590fcb33699d8bb387f9d88b8a23f9d143fc0f80",
         "type": "github"
       },
       "original": {

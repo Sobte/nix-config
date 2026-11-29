@@ -77,6 +77,7 @@ in
     };
     hydra = {
       enable = true;
+      cacheSigningKey.enable = true;
       hydraURL = "https://${inputs.hosts-secrets.lib.settings.domains.hydra}";
       notificationSender = lib.${namespace}.host.email.address;
       useSubstitutes = true;

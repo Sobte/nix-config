@@ -2,6 +2,7 @@
   lib,
   config,
   namespace,
+  inputs,
   ...
 }:
 let
@@ -18,10 +19,12 @@ in
     nix = {
       settings = {
         substituters = [
+          "https://${inputs.hosts-secrets.lib.settings.domains.hydra}"
           "https://hyprland.cachix.org"
         ];
 
         trusted-public-keys = [
+          inputs.hosts-secrets.lib.settings.hydra.cache.publicKey
           "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
         ];
       };
