@@ -88,6 +88,8 @@
         allowUnfree = true;
         permittedInsecurePackages = [
           "ventoy-1.1.18"
+          "rider-2026.2.4"
+          "clion-2026.2.4.1"
         ];
       };
       extraArgs = {

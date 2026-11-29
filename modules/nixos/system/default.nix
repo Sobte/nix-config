@@ -1,4 +1,4 @@
 { lib, ... }:
 {
-  system.stateVersion = lib.mkDefault "26.11";
+  system.stateVersion = lib.mkDefault "27.05";
 }
