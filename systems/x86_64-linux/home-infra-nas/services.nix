@@ -89,11 +89,13 @@ in
         # the firewall below; it is not forwarded to the internet.
         grpc.address = "[::]";
       };
+      evaluatorSettings = {
+        allow_import_from_derivation = true;
+      };
       extraOptions = {
         maxServers = 8;
       };
       extraConfig = ''
-        allow_import_from_derivation = true
         max_output_size = 17179869184
       '';
     };
@@ -127,6 +129,16 @@ in
                 base="$(basename "$f")"
                 [ -e "/tank/home-infra/images/template/cache/$base" ] || cp --reflink=auto -n "$f" "/tank/home-infra/images/template/cache/$base"
               done
+
+              if [ -d /tank/home-resources/Linux/NixOS ]; then
+                expected="$(mktemp)"
+                find /tank/home-resources/Linux/NixOS -type f -printf '%f\n' | sort -u > "$expected"
+                find /tank/home-infra/images/template/iso -maxdepth 1 -type f -iname '*nixos*.iso' -printf '%f\n' |
+                  while IFS= read -r base; do
+                    grep -qxF "$base" "$expected" || rm -f "/tank/home-infra/images/template/iso/$base"
+                  done
+                rm -f "$expected"
+              fi
             '';
           in
           "${script}";
@@ -136,7 +148,7 @@ in
       description = "Daily reflink sync of ISO images to PVE storage";
       wantedBy = [ "timers.target" ];
       timerConfig = {
-        OnCalendar = "daily";
+        OnCalendar = "*-*-* 00:30:00";
         Persistent = true;
       };
     };
