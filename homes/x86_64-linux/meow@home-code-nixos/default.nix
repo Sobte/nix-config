@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   system,
   host,
   namespace,
@@ -48,6 +49,7 @@
       ghostty.enable = true;
       foot.enable = true;
       slack.enable = true;
+      jetbrains.enable = true;
     };
     room.desktop.dev = {
       enable = true;
