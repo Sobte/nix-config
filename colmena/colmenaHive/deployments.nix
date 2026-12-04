@@ -9,6 +9,11 @@
       targetHost = "home-infra-dns";
     };
   };
+  home-infra-dns-filter = {
+    deployment = {
+      targetHost = "home-infra-dns-filter";
+    };
+  };
   home-infra-graft = {
     deployment = {
       targetHost = "home-infra-graft";
