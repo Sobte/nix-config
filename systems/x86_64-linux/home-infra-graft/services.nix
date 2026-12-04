@@ -1,6 +1,8 @@
 {
   inputs,
+  host,
   namespace,
+  catteryNs,
   ...
 }:
 let
@@ -8,6 +10,9 @@ let
   certificate = inputs.hosts-secrets.lib.settings.certificates.home;
 in
 {
+  ${catteryNs}.services.wg-quick.configNames =
+    inputs.hosts-secrets.lib.settings.wireguard.configNames.${host} or [ ];
+
   ${namespace} = {
     services = {
       graft-server = {

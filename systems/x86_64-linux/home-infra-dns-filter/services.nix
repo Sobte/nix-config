@@ -1,5 +1,6 @@
 {
   inputs,
+  host,
   namespace,
   catteryNs,
   ...
@@ -10,9 +11,13 @@ let
   certificate = inputs.hosts-secrets.lib.settings.certificates.home;
 in
 {
-  ${catteryNs}.services.adguardhome = {
-    enable = true;
-    openFirewall = false;
+  ${catteryNs}.services = {
+    adguardhome = {
+      enable = true;
+      openFirewall = false;
+    };
+
+    wg-quick.configNames = inputs.hosts-secrets.lib.settings.wireguard.configNames.${host} or [ ];
   };
 
   ${namespace} = {
