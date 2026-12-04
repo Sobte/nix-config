@@ -9,6 +9,11 @@
       targetHost = "home-infra-dns";
     };
   };
+  home-infra-graft = {
+    deployment = {
+      targetHost = "home-infra-graft";
+    };
+  };
   home-infra-knoa = {
     deployment = {
       targetHost = "home-infra-knoa";

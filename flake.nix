@@ -76,6 +76,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.purr.follows = "purr";
     };
+
+    graft = {
+      url = "github:slokelabs/graft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -99,6 +104,7 @@
         nixos = [
           cattery-modules.nixosModules.default
           disko.nixosModules.default
+          graft.nixosModules.default
           proxmox-nixos.nixosModules.proxmox-ve
         ];
         darwin = [
