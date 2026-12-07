@@ -6,29 +6,45 @@
   ...
 }:
 let
-  domain = inputs.hosts-secrets.lib.settings.domains.dns;
+  certificate = inputs.hosts-secrets.lib.settings.certificates.home;
+  dnsDomain = inputs.hosts-secrets.lib.settings.domains.dns;
+  graftDomain = inputs.hosts-secrets.lib.settings.domains.graft;
 in
 {
-  ${catteryNs} = {
+  imports = [ ./coredns.nix ];
+
+  users.groups.tls-certs = { };
+
+  systemd.services.nginx.serviceConfig.SupplementaryGroups = [ "tls-certs" ];
+
+  ${catteryNs}.services.wg-quick.configNames =
+    inputs.hosts-secrets.lib.settings.wireguard.configNames.${host} or [ ];
+
+  ${namespace} = {
     services = {
-      adguardhome = {
+      graft-agent = {
         enable = true;
+        serverUrl = "https://${graftDomain}";
+        certs.${certificate} = {
+          group = "tls-certs";
+          reloadServices = [
+            "coredns.service"
+            "nginx.service"
+          ];
+        };
       };
-      acme = {
-        useRoot = true;
-        certs.${domain} = { };
-      };
+
       nginx = {
         enable = true;
-        secrets.configNames = [ "${domain}.conf" ];
+        configNames = [ "${dnsDomain}.conf" ];
       };
-      wg-quick.configNames = inputs.hosts-secrets.lib.settings.wireguard.configNames.${host} or [ ];
     };
-  };
 
-  ${namespace}.firewall.ports = [
-    80
-    443
-    53
-  ];
+    firewall.ports = [
+      53
+      80
+      443
+      853
+    ];
+  };
 }

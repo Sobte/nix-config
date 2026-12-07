@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   inputs,
   host,
   namespace,
@@ -8,6 +9,8 @@
 }:
 let
   domain = inputs.hosts-secrets.lib.settings.domains.web;
+  certificate = inputs.hosts-secrets.lib.settings.certificates.home;
+  graftDomain = inputs.hosts-secrets.lib.settings.domains.graft;
 in
 {
   ${catteryNs} = {
@@ -17,10 +20,6 @@ in
       };
     };
     services = {
-      acme = {
-        useRoot = true;
-        certs.${domain} = { };
-      };
       nginx = {
         enable = true;
         secrets.configNames = [ "${domain}.conf" ];
@@ -32,6 +31,23 @@ in
       };
       wg-quick.configNames = inputs.hosts-secrets.lib.settings.wireguard.configNames.${host} or [ ];
     };
+  };
+
+  ${namespace} = {
+    services.graft-agent = {
+      enable = true;
+      serverUrl = "https://${graftDomain}";
+      certs.${certificate} = {
+        group = "nginx";
+        reloadServices = [ "nginx.service" ];
+      };
+    };
+
+    # ports
+    firewall.ports = [
+      80
+      443
+    ];
   };
 
   systemd.services.sync-nginx-www = {
@@ -48,19 +64,11 @@ in
     };
 
     script = ''
-      mkdir -p /var/www/html/singbox
-
-      cp -f "${
+      ${pkgs.coreutils}/bin/install -d -m 0755 /var/www /var/www/html
+      ${pkgs.coreutils}/bin/install -d -m 0750 -o nginx -g nginx /var/www/html/singbox
+      ${pkgs.coreutils}/bin/install -o nginx -g nginx -m 0400 "${
         config.${catteryNs}.secrets.hosts.global.files."www/singbox/mac.json".path
       }" /var/www/html/singbox/mac.json
-
-      chown -R nginx:nginx /var/www/
     '';
   };
-
-  # ports
-  ${namespace}.firewall.ports = [
-    80
-    443
-  ];
 }
