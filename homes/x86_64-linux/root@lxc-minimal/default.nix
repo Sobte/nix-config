@@ -1,6 +1,6 @@
 { catteryNs, ... }:
 {
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 
   ${catteryNs} = {
     room.container.enable = true;
