@@ -407,6 +407,7 @@ in
 
   users.groups.resource = { };
   users.groups.shared = { };
+  users.groups.archives = { };
 
   users.users.resource = {
     isSystemUser = true;
@@ -415,6 +416,10 @@ in
   users.users.shared = {
     isSystemUser = true;
     group = "shared";
+  };
+  users.users.archives = {
+    isSystemUser = true;
+    group = "archives";
   };
 
   # Persist deploy/watchdog logs across reboots (impermanence keeps /var/log).

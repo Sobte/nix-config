@@ -1,4 +1,5 @@
 {
+  config,
   namespace,
   lib,
   catteryNs,
@@ -10,6 +11,7 @@
 let
   inherit (lib.${namespace}.host.samba) client;
   hydra = inputs.hosts-secrets.lib.settings.hydra;
+  archivesSecret = "samba/secrets/home-nas-archives.conf";
 in
 {
   imports = [
@@ -19,6 +21,10 @@ in
 
   ${catteryNs} = {
     nix.secrets.enable = true;
+    secrets.hosts.global.files.${archivesSecret} = {
+      owner = "root";
+      mode = "0400";
+    };
     apps = {
       winbox = {
         enable = true;
@@ -42,7 +48,10 @@ in
       impermanence.enable = true;
       fileSystems.samba = {
         enable = true;
-        inherit client;
+        client = lib.recursiveUpdate client {
+          home-nas.binds."home-archives".secretsPath =
+            config.${catteryNs}.secrets.hosts.global.files.${archivesSecret}.path;
+        };
       };
       fonts.extraPackages = [ pkgs.windows11-fonts ];
     };
