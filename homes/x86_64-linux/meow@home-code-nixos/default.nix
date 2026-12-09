@@ -1,6 +1,5 @@
 {
   inputs,
-  pkgs,
   system,
   host,
   namespace,

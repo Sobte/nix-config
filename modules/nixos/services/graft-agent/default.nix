@@ -39,7 +39,10 @@ in
   };
 
   config = mkIf cfg.enable {
-    ${catteryNs}.secrets.hosts.global.files.${tokenSecret} = { };
+    ${catteryNs} = {
+      secrets.hosts.global.files.${tokenSecret} = { };
+      system.impermanence.directories = [ "/etc/graft" ];
+    };
 
     services.graft-agent = {
       enable = true;
