@@ -166,7 +166,7 @@
         styleStrategy.antialiasing = "prefer";
       };
       fixedWidth = {
-        family = "Iosevka";
+        family = "Maple Mono NF";
         pointSize = 10;
         styleStrategy.antialiasing = "prefer";
       };
@@ -219,7 +219,7 @@
       accent = "sky";
       sddm = {
         background = "${inputs.wallpapers}/wide/default";
-        font = "Iosevka";
+        font = "Maple Mono NF";
         fontSize = "10";
         loginBackground = false;
       };

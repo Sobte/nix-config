@@ -27,7 +27,11 @@ config.font_size = 10
 -- https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#tag-ss01---ss20
 config.font = wezterm.font_with_fallback {
   {
-    family = 'Iosevka Nerd Font Mono',
+    family = 'Maple Mono NF',
+    weight = 'Regular',
+  },
+  {
+    family = 'Maple Mono NF CN',
     weight = 'Regular',
   },
   {
@@ -39,7 +43,7 @@ config.font = wezterm.font_with_fallback {
       'calt', 'dlig',
     },
   },
-  'NotoSansMono Nerd Font',
+  'Noto Sans Mono',
 }
 
 return config

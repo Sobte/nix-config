@@ -1,6 +1,6 @@
 # -*- conf -*-
 [main]
-font = "Iosevka Nerd Font Mono:size=13"
+font = "Maple Mono NF:size=13,Maple Mono NF CN:size=13"
 
 # shell=$SHELL (if set, otherwise user's default shell from /etc/passwd)
 # term=foot (or xterm-256color if built with -Dterminfo=disabled)

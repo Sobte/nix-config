@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   catteryNs,
   ...
@@ -17,6 +18,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    fonts.packages = [
+      pkgs.maple-mono.NF
+      pkgs.maple-mono.NF-CN
+    ];
+
     fonts.fontconfig = {
       # Plasma 6 sets `defaultFonts` without `mkDefault`, so override explicitly
       # to enforce English/Latin -> Simplified Chinese -> other CJK fallback order
@@ -52,8 +58,9 @@ in
         ];
 
         monospace = lib.mkForce [
-          "Iosevka Nerd Font Mono"
+          "Maple Mono NF"
           "Noto Sans Mono"
+          "Maple Mono NF CN"
           "Noto Sans Mono CJK SC"
           "Source Han Sans HW SC"
           "Noto Sans Mono CJK TC"
@@ -207,7 +214,7 @@ in
               <string>monospace</string>
             </test>
             <edit name="family" mode="prepend" binding="same">
-              <string>Iosevka Nerd Font Mono</string>
+              <string>Maple Mono NF</string>
               <string>Noto Sans Mono</string>
               <string>Noto Sans Mono CJK TC</string>
             </edit>
@@ -220,7 +227,7 @@ in
               <string>monospace</string>
             </test>
             <edit name="family" mode="prepend" binding="same">
-              <string>Iosevka Nerd Font Mono</string>
+              <string>Maple Mono NF</string>
               <string>Noto Sans Mono</string>
               <string>Noto Sans Mono CJK HK</string>
             </edit>
@@ -233,7 +240,7 @@ in
               <string>monospace</string>
             </test>
             <edit name="family" mode="prepend" binding="same">
-              <string>Iosevka Nerd Font Mono</string>
+              <string>Maple Mono NF</string>
               <string>Noto Sans Mono</string>
               <string>Noto Sans Mono CJK JP</string>
             </edit>
@@ -246,7 +253,7 @@ in
               <string>monospace</string>
             </test>
             <edit name="family" mode="prepend" binding="same">
-              <string>Iosevka Nerd Font Mono</string>
+              <string>Maple Mono NF</string>
               <string>Noto Sans Mono</string>
               <string>Noto Sans Mono CJK KR</string>
             </edit>
