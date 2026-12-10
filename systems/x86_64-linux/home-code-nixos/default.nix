@@ -75,6 +75,8 @@ in
   };
 
   ${namespace} = {
+    system.adSmartcard.enable = true;
+
     # krdp ports
     firewall.ports = [
       6630

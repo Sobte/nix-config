@@ -73,11 +73,15 @@ in
   # };
   hardware.enableAllFirmware = true;
 
-  # krdp ports
-  ${namespace}.firewall.ports = [
-    6630
-    80
-    443
-  ];
+  ${namespace} = {
+    system.adSmartcard.enable = true;
+
+    # krdp ports
+    firewall.ports = [
+      6630
+      80
+      443
+    ];
+  };
 
 }
