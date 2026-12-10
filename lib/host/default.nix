@@ -112,6 +112,32 @@
         rows = 1;
       };
     };
+    window-rules = [
+      {
+        description = "Maximize Remmina RDP connection windows";
+        match = {
+          window-class = {
+            value = "org.remmina.Remmina";
+            type = "exact";
+            match-whole = false;
+          };
+          title = {
+            value = " - Remmina";
+            type = "substring";
+          };
+        };
+        apply = {
+          maximizehoriz = {
+            value = true;
+            apply = "initially";
+          };
+          maximizevert = {
+            value = true;
+            apply = "initially";
+          };
+        };
+      }
+    ];
     # spectacle
     spectacle.shortcuts = {
       captureRectangularRegion = "F6";
