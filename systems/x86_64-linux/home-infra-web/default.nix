@@ -3,7 +3,7 @@
   imports = [
     ./hardware.nix
     ./services.nix
-    # ./disk.nix
+    ./disk.nix
   ];
 
   ${catteryNs} = {
