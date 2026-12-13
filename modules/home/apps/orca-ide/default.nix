@@ -20,6 +20,11 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [ pkgs.orca-ide ];
 
+    # Auto-allow .envrc files inside Orca-managed git worktrees.
+    programs.direnv.config.whitelist.prefix = [
+      "${config.home.homeDirectory}/orca/workspaces"
+    ];
+
     ${catteryNs}.system.impermanence = lib.mkIf cfg.persistence {
       directories = [
         # Orca home state: credentials, keybindings, agent hooks.

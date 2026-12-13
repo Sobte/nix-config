@@ -34,6 +34,11 @@ in
       force = true;
     };
 
+    # Auto-allow .envrc files inside Orca-managed git worktrees.
+    programs.direnv.config.whitelist.prefix = [
+      "${config.home.homeDirectory}/orca/workspaces"
+    ];
+
     ${catteryNs}.system.impermanence = lib.mkIf cfg.persistence {
       directories = [
         # orcad version slots, the Node runtimes, activation records, server
