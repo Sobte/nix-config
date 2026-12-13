@@ -81,6 +81,9 @@
       url = "github:slokelabs/graft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Intentionally no nixpkgs follows so cache.numtide.com keeps hitting.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
@@ -100,6 +103,7 @@
       extraArgs = {
         catteryNs = "cattery";
       };
+      extraOverlays = [ (import ./overlays/llm-agents.nix inputs) ];
       extraModules = with inputs; {
         nixos = [
           cattery-modules.nixosModules.default
