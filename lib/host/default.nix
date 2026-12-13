@@ -155,7 +155,7 @@
             config = {
               General.launchers = [
                 "applications:code.desktop"
-                "applications:cursor.desktop"
+                "applications:orca-ide.desktop"
                 "applications:dev.zed.Zed.desktop"
                 "applications:org.telegram.desktop.desktop"
                 "applications:google-chrome.desktop"

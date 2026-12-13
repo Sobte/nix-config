@@ -172,11 +172,11 @@
         "vscode-server": "vscode-server"
       },
       "locked": {
-        "lastModified": 1797196357,
-        "narHash": "sha256-wDcYwdTwV/uou4KZ+6Zyay4hezDfGR3ZPuFi+Pp0cfY=",
+        "lastModified": 1797198380,
+        "narHash": "sha256-eFhg6R/TANPLyktBdiFtVxuWF5v/q4OtT63XMv2nw/k=",
         "owner": "nixcafe",
         "repo": "cattery-modules",
-        "rev": "447fdc25293337a5ff1d2ae00541d10a0d812bf3",
+        "rev": "eec51481378537a726b9883dcc0959ee60f5bfea",
         "type": "github"
       },
       "original": {
