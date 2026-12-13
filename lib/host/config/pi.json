@@ -10,7 +10,7 @@
     "edit",
     "write"
   ],
-  "sessionDir": ".pi/sessions",
+  "sessionDir": "~/.pi/agent/sessions",
   "compaction": {
     "enabled": true,
     "reserveTokens": 16384,
