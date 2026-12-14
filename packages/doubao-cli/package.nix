@@ -3,6 +3,10 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  bashInteractive,
+  bubblewrap,
+  coreutils,
+  findutils,
   makeShellWrapper,
   glib,
   gnutls,
@@ -39,12 +43,13 @@ stdenv.mkDerivation {
     sources.${stdenv.hostPlatform.system}
       or (throw "doubao-cli: unsupported system ${stdenv.hostPlatform.system}");
 
-  nativeBuildInputs = [
-    makeShellWrapper
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    autoPatchelfHook
-  ];
+  nativeBuildInputs =
+    lib.optionals stdenv.hostPlatform.isDarwin [
+      makeShellWrapper
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      autoPatchelfHook
+    ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     glib
@@ -73,8 +78,39 @@ stdenv.mkDerivation {
       "$out/lib/doubao-cli/file_utils_host" \
       "$out/lib/doubao-cli/sbox/crashpad_handler"
 
-    makeShellWrapper "$out/lib/doubao-cli/doubao" "$out/bin/doubao" \
-      --set DOUBAO_CLI_NO_UPDATE_CHECK 1
+    ${
+      if stdenv.hostPlatform.isLinux then
+        ''
+          # libagent_infra.so hardcodes lstat("/bin/bash") (and references
+          # /bin/sh, /usr/bin/env, /usr/bin/find) regardless of $SHELL. On
+          # NixOS where /bin/bash is absent, provide a minimal bubblewrap FHS
+          # shim; skip bwrap when already running inside an outer sandbox/FHS
+          # environment that provides /bin/bash and /usr/bin/find.
+          cat > "$out/bin/doubao" <<EOF
+          #!${lib.getExe bashInteractive}
+          set -euo pipefail
+          export DOUBAO_CLI_NO_UPDATE_CHECK=1
+          if [ -x /bin/bash ] && [ -x /usr/bin/find ]; then
+            exec "$out/lib/doubao-cli/doubao" "\$@"
+          fi
+          exec "${lib.getExe bubblewrap}" \
+            --dev-bind / / \
+            --tmpfs /bin \
+            --ro-bind "${lib.getExe bashInteractive}" /bin/bash \
+            --symlink /bin/bash /bin/sh \
+            --tmpfs /usr/bin \
+            --ro-bind "${lib.getExe' coreutils "env"}" /usr/bin/env \
+            --ro-bind "${lib.getExe' findutils "find"}" /usr/bin/find \
+            -- "$out/lib/doubao-cli/doubao" "\$@"
+          EOF
+          chmod +x "$out/bin/doubao"
+        ''
+      else
+        ''
+          makeShellWrapper "$out/lib/doubao-cli/doubao" "$out/bin/doubao" \
+            --set DOUBAO_CLI_NO_UPDATE_CHECK 1
+        ''
+    }
 
     runHook postInstall
   '';
@@ -83,8 +119,20 @@ stdenv.mkDerivation {
   installCheckPhase = ''
     runHook preInstallCheck
 
-    HOME="$(mktemp -d)" "$out/bin/doubao" --version
-    HOME="$(mktemp -d)" "$out/bin/doubao" --help > /dev/null
+    ${
+      if stdenv.hostPlatform.isLinux then
+        ''
+          test -x "$out/bin/doubao"
+          ${lib.getExe bashInteractive} -n "$out/bin/doubao"
+          HOME="$(mktemp -d)" "$out/lib/doubao-cli/doubao" --version
+          HOME="$(mktemp -d)" "$out/lib/doubao-cli/doubao" --help > /dev/null
+        ''
+      else
+        ''
+          HOME="$(mktemp -d)" "$out/bin/doubao" --version
+          HOME="$(mktemp -d)" "$out/bin/doubao" --help > /dev/null
+        ''
+    }
 
     runHook postInstallCheck
   '';
