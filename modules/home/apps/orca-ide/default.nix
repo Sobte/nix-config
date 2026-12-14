@@ -29,6 +29,8 @@ in
       directories = [
         # Orca home state: credentials, keybindings, agent hooks.
         ".orca"
+        # Orca-managed git worktrees (~/orca/workspaces).
+        "orca"
       ];
       xdg.config.directories = [
         # Electron user data (app name "orca"): sessions, settings, caches.
