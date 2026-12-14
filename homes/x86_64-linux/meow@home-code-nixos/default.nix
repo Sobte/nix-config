@@ -1,18 +1,51 @@
 {
   inputs,
+  lib,
+  pkgs,
   system,
   host,
   namespace,
   catteryNs,
   ...
 }:
+let
+  mkGithubCredentialConfig =
+    account:
+    let
+      helper = [
+        ""
+        ''!f() { test "$1" = get || return 0; printf 'username=x-access-token\npassword=%s\n' "$(${lib.getExe pkgs.gh} auth token -u ${account})"; }; f''
+      ];
+    in
+    {
+      credential = {
+        "https://github.com".helper = helper;
+        "https://gist.github.com".helper = helper;
+      };
+    };
+
+  gitIncludes = map (
+    include:
+    let
+      account = include.ghAccount or null;
+      baseInclude = builtins.removeAttrs include [ "ghAccount" ];
+    in
+    if account == null then
+      baseInclude
+    else
+      baseInclude
+      // {
+        contents = lib.recursiveUpdate (baseInclude.contents or { }) (mkGithubCredentialConfig account);
+      }
+  ) inputs.hosts-secrets.lib.settings.git.hosts.${host}.includes;
+in
 {
   ${catteryNs} = {
     cli-apps = {
       dev-kit = {
         jujutsu.enable = true;
         git = {
-          inherit (inputs.hosts-secrets.lib.settings.git.hosts.${host}) includes;
+          includes = gitIncludes;
         };
       };
       tool = {
