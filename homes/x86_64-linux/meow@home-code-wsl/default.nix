@@ -1,4 +1,4 @@
-{ catteryNs, ... }:
+{ namespace, catteryNs, ... }:
 {
   ${catteryNs} = {
     room.desktop.wsl.enable = true;
@@ -9,4 +9,6 @@
       };
     };
   };
+
+  ${namespace}.cli-apps.magpie-cli.enable = true;
 }

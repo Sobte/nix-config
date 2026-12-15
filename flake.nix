@@ -82,6 +82,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    magpie = {
+      url = "github:yetone/magpie-releases";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Intentionally no nixpkgs follows so cache.numtide.com keeps hitting.
     llm-agents.url = "github:numtide/llm-agents.nix";
   };
@@ -103,7 +108,10 @@
       extraArgs = {
         catteryNs = "cattery";
       };
-      extraOverlays = [ (import ./overlays/llm-agents.nix inputs) ];
+      extraOverlays = [
+        (import ./overlays/llm-agents.nix inputs)
+        inputs.magpie.overlays.default
+      ];
       extraModules = with inputs; {
         nixos = [
           cattery-modules.nixosModules.default
