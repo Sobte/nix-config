@@ -121,9 +121,10 @@
             type = "exact";
             match-whole = false;
           };
+          window-types = [ "normal" ];
           title = {
-            value = " - Remmina";
-            type = "substring";
+            value = "^(?!Remmina Remote Desktop Client$).+";
+            type = "regex";
           };
         };
         apply = {
